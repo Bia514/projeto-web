@@ -1,0 +1,348 @@
+body {
+    /* 🎨 Aplica CRIMSON PRO como fonte padrão para o texto */
+    font-family: 'Crimson Pro', serif;
+    margin: 0;
+    padding: 0;
+    
+    background-color: #340910; 
+    background-repeat: no-repeat;
+    background-size: cover; 
+    background-attachment: fixed; 
+    background-position: center;
+    
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    color: #333; 
+}
+
+.tab-container {
+    max-width: 1450px;
+    width: 100%;
+    margin: 30px auto;
+    background-color: transparent; 
+    border-radius: 15px; 
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- SEÇÃO DE CABEÇALHO (FUNDO ÚNICO) --- */
+.header-section {
+    position: relative;
+    width: 100%;
+    height: 450px; 
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    border-radius: 15px 15px 0 0; 
+    
+    background-color: #090909; 
+    transition: background-color 0.5s ease-in-out;
+}
+
+/* Onde a imagem de fundo vai ficar (sempre visível) */
+.header-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 1; 
+}
+
+.header-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    filter: brightness(0.4); 
+    transition: filter 0.5s ease-in-out; 
+}
+
+.header-overlay {
+    position: relative; 
+    z-index: 2;
+    color: white;
+    width: 100%; 
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    padding: 30px 50px;
+}
+
+/* --- TOP NAVIGATION DENTRO DO CABEÇALHO --- */
+.top-nav {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.top-nav .logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.tab-buttons {
+    display: flex; 
+    justify-content: center; 
+    background-color: transparent; 
+    box-shadow: none; 
+    padding: 0; 
+    position: static; 
+    z-index: auto; 
+}
+
+.tab-link {
+    background-color: transparent; 
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 10px 15px; 
+    transition: all 0.3s ease;
+    font-size: 14px; 
+    font-weight: 600;
+    color: #e0e0e0; 
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 2px; 
+    margin: 0 5px;
+    white-space: nowrap; 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); 
+}
+
+.tab-link:hover {
+    color: #ffffff; 
+    background: rgba(255, 255, 255, 0.1); 
+    box-shadow: none;
+}
+
+.tab-link.active {
+    background: linear-gradient(to right, #270000, #690409); 
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+    transform: translateY(-2px);
+}
+
+/* --- HERO CONTENT (TÍTULO E TEXTO PRINCIPAL) --- */
+.hero-content {
+    align-self: flex-start; 
+    max-width: 60%; 
+    padding-bottom: 30px; 
+}
+
+.hero-content h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 3em; 
+    font-weight: 0;
+    margin-bottom: 5px;
+    line-height: 1.1;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+    font-family: 'Crimson Pro', serif; 
+    font-size: 1.5em; 
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #f0f0f0;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --- CONTEÚDO DAS ABAS (AREA PRETA ABAIXO DO HEADER) --- */
+.tab-content-wrapper {
+    background-color: #090909;
+    border-radius: 0 0 15px 15px; 
+    padding: 30px; 
+    box-shadow: 0 10px 20px rgba(161, 127, 127, 0.1);
+    min-height: 300px;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.6s ease-out; 
+    color: #e0e0e0; 
+    padding: 0; 
+}
+
+.tab-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #531313; 
+    font-weight: 700;
+}
+
+.tab-content h4, .tab-content h6 {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #531313;
+    font-weight: 600;
+}
+
+/* Títulos menores dentro das abas */
+.tab-content h5 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    color: #d8c3c3;
+    font-weight: 600;
+}
+
+
+.tab-content p {
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 18px; 
+    color: #c0c0c0;
+    text-align: left;
+}
+
+/* TÓPICOS/LISTAS */
+.tab-content ul, 
+.tab-content ol {
+    text-align: left;
+    list-style-position: outside;
+    padding-left: 40px;
+    margin-bottom: 20px;
+}
+
+.tab-content li {
+    font-size: 18px; 
+    line-height: 1.8;
+    color: #c0c0c0;
+    margin-bottom: 5px;
+}
+
+
+.tab-content.active-content {
+    display: block;
+}
+
+/* Animação de fade */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------------------------------------------------- */
+/* LAYOUT DE DUAS COLUNAS E IMAGEM */
+/* ---------------------------------------------------- */
+
+.content-row {
+    display: flex;
+    gap: 30px; 
+    align-items: flex-start; 
+    margin-bottom: 30px;
+    flex-wrap: wrap; 
+}
+
+.content-row.content-row-reversed {
+    flex-direction: row-reverse;
+    margin-top: 20px; 
+}
+
+.text-area {
+    /* Ocupa 60% da largura por padrão */
+    flex: 3; 
+    min-width: 300px; 
+}
+
+.image-area {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* Regra para a imagem dentro do content-row */
+.content-row .image-area {
+    flex: 2; 
+    min-width: 250px;
+    text-align: right; 
+    margin-top: 0;
+}
+
+/* Regra para a imagem dentro do content-row-reversed */
+.content-row-reversed .image-area {
+    text-align: left;
+}
+
+/* Classe auxiliar para alinhamento Centralizado */
+.align-center {
+    text-align: center !important;
+}
+
+.image-area img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
+    transition: transform 0.3s ease;
+}
+
+.image-area img:hover {
+    transform: scale(1.02);
+}
+
+/* --- RESPONSIVIDADE --- */
+
+@media (max-width: 768px) {
+    /* Quebra o layout de duas colunas em uma só */
+    .content-row {
+        flex-direction: column;
+    }
+    /* No mobile, a imagem sempre vem antes do texto */
+    .content-row .image-area {
+        text-align: center; 
+        order: 1; 
+        margin-bottom: 20px;
+    }
+    .text-area {
+        order: 2; 
+    }
+    /* Resetando o alinhamento da imagem para centralizar no mobile */
+    .content-row-reversed .image-area {
+        text-align: center;
+    }
+    
+    .content-row.content-row-reversed {
+        margin-top: 0;
+    }
+    
+    /* Restante da responsividade */
+    .header-section { height: 350px; }
+    .hero-content h2 { font-size: 2.5em; }
+    .hero-content p { font-size: 1.2em; }
+    .hero-content { max-width: 90%; }
+    .header-overlay { padding: 15px 20px; }
+    .tab-link { font-size: 12px; letter-spacing: 1px; padding: 7px 10px; }
+    .tab-content-wrapper { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+    .header-section { height: 300px; }
+    .hero-content h2 { font-size: 2em; }
+    .hero-content p { font-size: 1em; }
+    .top-nav { gap: 10px; }
+    .tab-buttons { flex-direction: column; align-items: flex-start; }
+    .tab-link { margin: 3px 0; width: 100%; text-align: left; }
+}
